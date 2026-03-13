@@ -153,15 +153,15 @@ const partners = [
       
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children">
         {services.map((service) => (
-          <a href={service.link} class="group p-8 bg-gray-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-100 hover-lift">
+          <a href={service.link} class="group p-8 bg-gray-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-100 hover-lift flex flex-col h-full">
             <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={service.icon} />
               </svg>
             </div>
             <h3 class="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
-            <p class="text-gray-600 text-sm leading-relaxed mb-4">{service.description}</p>
-            <span class="inline-flex items-center text-red-600 font-semibold text-sm group-hover:gap-2 transition-all">
+            <p class="text-gray-600 text-sm leading-relaxed mb-4 flex-grow">{service.description}</p>
+            <span class="inline-flex items-center text-red-600 font-semibold text-sm group-hover:gap-2 transition-all mt-auto">
               Learn More
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -264,7 +264,7 @@ const partners = [
         
         <div class="grid sm:grid-cols-2 gap-6">
           {whyChooseUs.map((item) => (
-            <div class="p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow">
+            <div class="p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow h-full">
               <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.icon} />
