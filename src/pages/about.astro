@@ -1,0 +1,267 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const milestones = [
+  { year: '2014', title: 'Company Founded', description: 'Shenzhen Fullspeed International Logistics was established in Bao\'an District, Shenzhen, with a vision to simplify global trade for Chinese manufacturers.' },
+  { year: '2016', title: 'NVOCC License Acquired', description: 'Obtained our Non-Vessel Operating Common Carrier license, enabling us to operate as a licensed freight forwarder and expand our service offerings.' },
+  { year: '2018', title: 'FBA Division Launch', description: 'Launched dedicated Amazon FBA logistics services to support the booming e-commerce export market, establishing partnerships with major carriers.' },
+  { year: '2020', title: 'Global Network Expansion', description: 'Expanded operations to cover 50+ countries, opening strategic partnerships with agents in North America, Europe, and Southeast Asia.' },
+  { year: '2022', title: 'Digital Transformation', description: 'Implemented advanced tracking systems and digital platforms, providing clients with real-time visibility and streamlined booking processes.' },
+  { year: '2024', title: 'Sustainability Initiative', description: 'Launched green logistics programs, partnering with carriers committed to carbon reduction and implementing eco-friendly packaging solutions.' }
+];
+
+const values = [
+  { 
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z', 
+    title: 'Integrity', 
+    description: 'We conduct business with honesty and transparency, building trust through every shipment and interaction with our clients and partners.' 
+  },
+  { 
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z', 
+    title: 'Efficiency', 
+    description: 'Speed is in our name and our nature. We continuously optimize our processes to deliver the fastest, most reliable logistics solutions.' 
+  },
+  { 
+    icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z', 
+    title: 'Innovation', 
+    description: 'We embrace technology and new ideas to solve complex logistics challenges, staying ahead of industry trends to serve our clients better.' 
+  },
+  { 
+    icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 
+    title: 'Global Connectivity', 
+    description: 'We bridge markets and connect businesses across continents, making the world smaller and trade more accessible for everyone.' 
+  }
+];
+
+const stats = [
+  { number: '10+', label: 'Years of Excellence', description: 'A decade of trusted logistics services' },
+  { number: '50+', label: 'Countries Covered', description: 'Global network spanning all continents' },
+  { number: '100+', label: 'Logistics Partners', description: 'Strategic carrier and agent partnerships' },
+  { number: '5000+', label: 'Happy Clients', description: 'Businesses trusting us with their cargo' }
+];
+
+const certifications = [
+  { name: 'NVOCC License', description: 'Licensed Non-Vessel Operating Common Carrier', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
+  { name: 'WCA Member', description: 'World Cargo Alliance Certified Member', icon: 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9' },
+  { name: 'FIATA', description: 'International Federation of Freight Forwarders', icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4' },
+  { name: 'ISO 9001', description: 'Quality Management System Certified', icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z' }
+];
+---
+
+<Layout 
+  currentPage="about"
+  title="About Us - Shenzhen Fullspeed International Logistics"
+  description="Learn about Fullspeed Logistics' journey, our mission and vision, and why we're the trusted partner for global freight solutions. Licensed NVOCC since 2014."
+>
+  <!-- Hero Section -->
+  <section class="relative min-h-[60vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/team-office.jpg" alt="Fullspeed Logistics Office" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/85 to-slate-900/70"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-3xl">
+        <span class="inline-block px-4 py-1.5 bg-red-600 text-white text-sm font-semibold rounded-full mb-6">About Fullspeed</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+          Your Trusted Partner in<br />Global Logistics
+        </h1>
+        <p class="text-lg text-gray-300 leading-relaxed">
+          Since 2014, we've been connecting Chinese manufacturers with global markets through innovative technology and a vast network of international partners.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Profile -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="inline-block px-4 py-1.5 bg-red-100 text-red-700 text-sm font-semibold rounded-full mb-4">Company Profile</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6">Leading the Future of International Trade</h2>
+          
+          <div class="space-y-4 text-gray-600 leading-relaxed">
+            <p>
+              Shenzhen Fullspeed International Logistics Co., Ltd. is a licensed NVOCC and a leading integrated logistics provider headquartered in the heart of China's logistics hub - Shenzhen. We specialize in connecting Chinese manufacturers with global markets through innovative technology solutions and a vast network of international partners.
+            </p>
+            <p>
+              Strategically located in Bao'an District, we leverage Shenzhen's world-class port infrastructure and proximity to Hong Kong to offer unparalleled access to global shipping routes. Our comprehensive service portfolio encompasses sea freight, air freight, e-commerce logistics, and customs brokerage, making us a one-stop solution for businesses of all sizes.
+            </p>
+            <p>
+              With over a decade of experience navigating the complexities of international trade regulations, our team of certified professionals ensures your cargo moves seamlessly across borders. We pride ourselves on our ability to simplify logistics, allowing our clients to focus on growing their businesses while we handle the intricacies of global supply chain management.
+            </p>
+          </div>
+        </div>
+        
+        <div class="relative">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+            <img src="/images/about-global.jpg" alt="Global logistics network" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-red-600 rounded-2xl -z-10 hidden lg:block"></div>
+          <div class="absolute -top-6 -right-6 w-32 h-32 border-4 border-red-600 rounded-2xl -z-10 hidden lg:block"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Mission -->
+        <div class="bg-white p-10 rounded-2xl shadow-lg">
+          <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">Our Mission</h3>
+          <p class="text-gray-600 leading-relaxed">
+            To simplify the complexities of international shipping by providing high-speed, cost-effective, and reliable logistics services. We strive to be the bridge that connects Chinese manufacturers with global opportunities, removing barriers and accelerating trade through innovative solutions and exceptional service.
+          </p>
+        </div>
+        
+        <!-- Vision -->
+        <div class="bg-slate-900 p-10 rounded-2xl shadow-lg">
+          <div class="w-16 h-16 bg-red-600 rounded-xl flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">Our Vision</h3>
+          <p class="text-gray-300 leading-relaxed">
+            To be the most customer-centric logistics gateway in China, setting the gold standard for efficiency in the digital age. We envision a world where distance is no barrier to commerce, where businesses of all sizes can compete globally, and where sustainable logistics practices protect our planet for future generations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1.5 bg-red-100 text-red-700 text-sm font-semibold rounded-full mb-4">What We Stand For</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">Our Core Values</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">These principles guide every decision we make and every relationship we build.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {values.map((value) => (
+          <div class="group p-8 bg-gray-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-100">
+            <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={value.icon} />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">{value.title}</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">{value.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 bg-red-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        {stats.map((stat) => (
+          <div class="p-6">
+            <div class="text-4xl lg:text-5xl font-bold text-white mb-2">{stat.number}</div>
+            <div class="text-red-100 font-semibold mb-1">{stat.label}</div>
+            <div class="text-red-200 text-sm">{stat.description}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline / History -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1.5 bg-red-100 text-red-700 text-sm font-semibold rounded-full mb-4">Our Journey</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">Company History</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">A decade of growth, innovation, and commitment to excellence in global logistics.</p>
+      </div>
+      
+      <div class="relative">
+        <!-- Timeline Line -->
+        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-red-200"></div>
+        
+        <div class="space-y-12">
+          {milestones.map((milestone, index) => (
+            <div class={`relative flex items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+              <div class="hidden md:block w-1/2"></div>
+              
+              <!-- Timeline Dot -->
+              <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-red-600 rounded-full border-4 border-white shadow-lg z-10 items-center justify-center">
+                <div class="w-2 h-2 bg-white rounded-full"></div>
+              </div>
+              
+              <div class="w-full md:w-1/2 px-0 md:px-12">
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+                  <span class="inline-block px-3 py-1 bg-red-100 text-red-700 text-sm font-bold rounded-full mb-4">{milestone.year}</span>
+                  <h3 class="text-xl font-bold text-slate-900 mb-3">{milestone.title}</h3>
+                  <p class="text-gray-600 leading-relaxed">{milestone.description}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1.5 bg-red-100 text-red-700 text-sm font-semibold rounded-full mb-4">Credentials</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">Certifications & Memberships</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our industry certifications demonstrate our commitment to professional standards and quality service.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {certifications.map((cert) => (
+          <div class="p-8 bg-gray-50 rounded-2xl text-center hover:bg-white hover:shadow-lg transition-all border border-gray-100">
+            <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={cert.icon} />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">{cert.name}</h3>
+            <p class="text-gray-600 text-sm">{cert.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="relative py-20 lg:py-28 bg-slate-900 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/hero-ocean.jpg" alt="Global shipping" class="w-full h-full object-cover opacity-10" />
+    </div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">Ready to Work With Us?</h2>
+      <p class="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
+        Join thousands of businesses who trust Fullspeed Logistics with their global shipping needs. Let's discuss how we can support your international trade goals.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact" class="inline-flex items-center justify-center px-8 py-4 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl">
+          Get in Touch
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a href="/services" class="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-all duration-200">
+          Explore Our Services
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

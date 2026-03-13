@@ -1,0 +1,150 @@
+---
+// Services.astro - 4 Core Services Grid
+const services = [
+  {
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+    title: 'Sea Freight',
+    subtitle: 'FCL & LCL',
+    description: 'Cost-effective shipping solutions for large-volume cargo with comprehensive handling from origin to final destination.',
+    features: [
+      'FCL (Full Container Load): Direct routes and competitive rates',
+      'LCL (Less than Container Load): Weekly consolidations to major global ports',
+      'Port-to-Door Service: End-to-end logistics management',
+    ],
+    image: '/images/service-sea.jpg',
+    color: 'blue',
+  },
+  {
+    icon: 'M12 19l9 2-9-18-9 18 9-2zm0 0v-8',
+    title: 'Air Freight',
+    subtitle: 'Fast-Track Solutions',
+    description: 'Fast-track solutions for time-sensitive shipments with global network coverage and specialized handling.',
+    features: [
+      'Global network covering major airports (SZX, HKG, CAN, PVG)',
+      'Express and Economy air options',
+      'Specialized handling for high-value or fragile goods',
+    ],
+    image: '/images/service-air.jpg',
+    color: 'orange',
+  },
+  {
+    icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+    title: 'E-commerce & FBA',
+    subtitle: 'Online Business Solutions',
+    description: 'The backbone of your online business with Amazon FBA prep and seamless last-mile delivery integration.',
+    features: [
+      'Amazon FBA Prep: Labeling, palletizing, and storage',
+      'DDP/DDU Services: Tax-prepaid channels to USA, Europe, and UAE',
+      'Last-mile Delivery: Integration with UPS, FedEx, DHL',
+    ],
+    image: '/images/service-fba.jpg',
+    color: 'green',
+  },
+  {
+    icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
+    title: 'Customs & Warehousing',
+    subtitle: 'Smart Storage Solutions',
+    description: 'Expert customs brokerage and 24/7 monitored smart warehousing with inventory management systems.',
+    features: [
+      'Customs Brokerage: Expert documentation and compliance',
+      'Smart Warehousing: 24/7 monitored storage in Shenzhen',
+      'Inventory Management: Real-time tracking and reporting',
+    ],
+    image: '/images/service-warehouse.jpg',
+    color: 'purple',
+  },
+];
+
+const colorClasses: Record<string, { bg: string; text: string; border: string; light: string }> = {
+  blue: { bg: 'bg-blue-600', text: 'text-blue-600', border: 'border-blue-600', light: 'bg-blue-50' },
+  orange: { bg: 'bg-orange-600', text: 'text-orange-600', border: 'border-orange-600', light: 'bg-orange-50' },
+  green: { bg: 'bg-green-600', text: 'text-green-600', border: 'border-green-600', light: 'bg-green-50' },
+  purple: { bg: 'bg-purple-600', text: 'text-purple-600', border: 'border-purple-600', light: 'bg-purple-50' },
+};
+---
+
+<section id="our-services" class="py-20 lg:py-28 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <span class="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-sm font-semibold rounded-full mb-4">Our Services</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+        Comprehensive Logistics Solutions
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        From sea to air, from warehouse to doorstep — we provide end-to-end supply chain solutions tailored to your business needs.
+      </p>
+      <div class="w-20 h-1 bg-orange-500 mx-auto rounded-full mt-6"></div>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid md:grid-cols-2 gap-8">
+      {services.map((service, index) => (
+        <div class={`group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100`}>
+          <div class="grid sm:grid-cols-2 h-full">
+            {/* Image */}
+            <div class="relative h-48 sm:h-full overflow-hidden">
+              <img
+                src={service.image}
+                alt={service.title}
+                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+              />
+              <div class={`absolute inset-0 ${colorClasses[service.color].bg} opacity-20 group-hover:opacity-10 transition-opacity`}></div>
+              {/* Icon Badge */}
+              <div class={`absolute top-4 left-4 w-12 h-12 ${colorClasses[service.color].bg} rounded-xl flex items-center justify-center shadow-lg`}>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d={service.icon} />
+                </svg>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div class="p-6 sm:p-8 flex flex-col">
+              <div class="mb-4">
+                <span class={`text-xs font-semibold ${colorClasses[service.color].text} uppercase tracking-wider`}>{service.subtitle}</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">{service.title}</h3>
+              </div>
+              
+              <p class="text-gray-600 text-sm mb-4 flex-grow">{service.description}</p>
+              
+              <ul class="space-y-2 mb-6">
+                {service.features.map((feature) => (
+                  <li class="flex items-start text-sm text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class={`h-4 w-4 ${colorClasses[service.color].text} mr-2 mt-0.5 flex-shrink-0`} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="#contact-us"
+                class={`inline-flex items-center text-sm font-semibold ${colorClasses[service.color].text} hover:opacity-80 transition-opacity`}
+              >
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-12">
+      <p class="text-gray-600 mb-6">Need a customized logistics solution?</p>
+      <a
+        href="#contact-us"
+        class="inline-flex items-center px-8 py-4 bg-blue-900 hover:bg-blue-800 text-white font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
+      >
+        Get a Free Quote
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
